@@ -29,6 +29,8 @@ import type {
   AccountDeletionResult,
   ActiveAuctionQueryResult,
   AdvancedAnalysisResult,
+  AdvisorPreferenceUpdate,
+  AdvisorView,
   AiChatRequest,
   AiChatResponse,
   ArchiveExportSummary,
@@ -57,6 +59,8 @@ import type {
   CountryResponse,
   CraftInstruction,
   CurrentPrice,
+  DeleteApiAdvisorPreferencesKindParams,
+  DeleteApiAdvisorPreferencesParams,
   DeleteApiLowballOfferOfferId401One,
   DeleteApiNotificationsListeners401One,
   DeleteApiNotificationsSubscriptions401One,
@@ -261,6 +265,7 @@ import type {
   PublicTaskSetups,
   PurchaseArgs,
   PurchaseableProduct,
+  PutApiAdvisorPreferencesKindParams,
   PutApiNotificationsSubscriptions401One,
   PutApiNotificationsTargets401One,
   PutApiPremiumSlotsIdAssignment401One,
@@ -269,6 +274,7 @@ import type {
   PutApiPremiumSubscriptionExternalIdSwitchParams,
   RatCheckingResponse,
   Recipe,
+  RecommendationPreferences,
   ReferralInfo,
   ReferredBy,
   ResidualEntryDto,
@@ -331,6 +337,770 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   }
   return result;
 };
+
+export type getApiAdvisorResponse200TextPlain = {
+  data: AdvisorView
+  status: 200
+}
+
+export type getApiAdvisorResponse200ApplicationJson = {
+  data: AdvisorView
+  status: 200
+}
+
+export type getApiAdvisorResponse200TextJson = {
+  data: AdvisorView
+  status: 200
+}
+
+export type getApiAdvisorResponse401TextPlain = {
+  data: ErrorResponse
+  status: 401
+}
+
+export type getApiAdvisorResponse401ApplicationJson = {
+  data: ErrorResponse
+  status: 401
+}
+
+export type getApiAdvisorResponse401TextJson = {
+  data: ErrorResponse
+  status: 401
+}
+
+export type getApiAdvisorResponse403TextPlain = {
+  data: ErrorResponse
+  status: 403
+}
+
+export type getApiAdvisorResponse403ApplicationJson = {
+  data: ErrorResponse
+  status: 403
+}
+
+export type getApiAdvisorResponse403TextJson = {
+  data: ErrorResponse
+  status: 403
+}
+
+export type getApiAdvisorResponse404TextPlain = {
+  data: ErrorResponse
+  status: 404
+}
+
+export type getApiAdvisorResponse404ApplicationJson = {
+  data: ErrorResponse
+  status: 404
+}
+
+export type getApiAdvisorResponse404TextJson = {
+  data: ErrorResponse
+  status: 404
+}
+
+export type getApiAdvisorResponse409TextPlain = {
+  data: ErrorResponse
+  status: 409
+}
+
+export type getApiAdvisorResponse409ApplicationJson = {
+  data: ErrorResponse
+  status: 409
+}
+
+export type getApiAdvisorResponse409TextJson = {
+  data: ErrorResponse
+  status: 409
+}
+
+export type getApiAdvisorResponse503TextPlain = {
+  data: ErrorResponse
+  status: 503
+}
+
+export type getApiAdvisorResponse503ApplicationJson = {
+  data: ErrorResponse
+  status: 503
+}
+
+export type getApiAdvisorResponse503TextJson = {
+  data: ErrorResponse
+  status: 503
+}
+
+export type getApiAdvisorResponseSuccess = (getApiAdvisorResponse200TextPlain | getApiAdvisorResponse200ApplicationJson | getApiAdvisorResponse200TextJson) & {
+  headers: Headers;
+};
+export type getApiAdvisorResponseError = (getApiAdvisorResponse401TextPlain | getApiAdvisorResponse401ApplicationJson | getApiAdvisorResponse401TextJson | getApiAdvisorResponse403TextPlain | getApiAdvisorResponse403ApplicationJson | getApiAdvisorResponse403TextJson | getApiAdvisorResponse404TextPlain | getApiAdvisorResponse404ApplicationJson | getApiAdvisorResponse404TextJson | getApiAdvisorResponse409TextPlain | getApiAdvisorResponse409ApplicationJson | getApiAdvisorResponse409TextJson | getApiAdvisorResponse503TextPlain | getApiAdvisorResponse503ApplicationJson | getApiAdvisorResponse503TextJson) & {
+  headers: Headers;
+};
+
+export type getApiAdvisorResponse = (getApiAdvisorResponseSuccess | getApiAdvisorResponseError)
+
+export const getGetApiAdvisorUrl = () => {
+
+
+
+
+  return `https://sky.coflnet.com/api/advisor`
+}
+
+/**
+ * @summary A partial plan can have pending providers. Read again for their results.
+ */
+export const getApiAdvisor = async ( options?: RequestInit): Promise<getApiAdvisorResponse> => {
+
+  const res = await fetch(getGetApiAdvisorUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+)
+
+  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: getApiAdvisorResponse['data'] = parseGeneratedResponseBody(body)
+  return { data, status: res.status, headers: res.headers } as getApiAdvisorResponse
+}
+
+
+
+
+
+export const getGetApiAdvisorQueryKey = () => {
+    return [
+    `https://sky.coflnet.com/api/advisor`
+    ] as const;
+    }
+
+
+export const getGetApiAdvisorQueryOptions = <TData = Awaited<ReturnType<typeof getApiAdvisor>>, TError = ErrorResponse>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdvisor>>, TError, TData>>, fetch?: RequestInit}
+) => {
+
+const {query: queryOptions, fetch: fetchOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetApiAdvisorQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getApiAdvisor>>> = ({ signal }) => getApiAdvisor({ signal, ...fetchOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getApiAdvisor>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetApiAdvisorQueryResult = NonNullable<Awaited<ReturnType<typeof getApiAdvisor>>>
+export type GetApiAdvisorQueryError = ErrorResponse
+
+
+export function useGetApiAdvisor<TData = Awaited<ReturnType<typeof getApiAdvisor>>, TError = ErrorResponse>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdvisor>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiAdvisor>>,
+          TError,
+          Awaited<ReturnType<typeof getApiAdvisor>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetApiAdvisor<TData = Awaited<ReturnType<typeof getApiAdvisor>>, TError = ErrorResponse>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdvisor>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getApiAdvisor>>,
+          TError,
+          Awaited<ReturnType<typeof getApiAdvisor>>
+        > , 'initialData'
+      >, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useGetApiAdvisor<TData = Awaited<ReturnType<typeof getApiAdvisor>>, TError = ErrorResponse>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdvisor>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary A partial plan can have pending providers. Read again for their results.
+ */
+
+export function useGetApiAdvisor<TData = Awaited<ReturnType<typeof getApiAdvisor>>, TError = ErrorResponse>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getApiAdvisor>>, TError, TData>>, fetch?: RequestInit}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetApiAdvisorQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export type putApiAdvisorPreferencesKindResponse200TextPlain = {
+  data: RecommendationPreferences
+  status: 200
+}
+
+export type putApiAdvisorPreferencesKindResponse200ApplicationJson = {
+  data: RecommendationPreferences
+  status: 200
+}
+
+export type putApiAdvisorPreferencesKindResponse200TextJson = {
+  data: RecommendationPreferences
+  status: 200
+}
+
+export type putApiAdvisorPreferencesKindResponse401TextPlain = {
+  data: ErrorResponse
+  status: 401
+}
+
+export type putApiAdvisorPreferencesKindResponse401ApplicationJson = {
+  data: ErrorResponse
+  status: 401
+}
+
+export type putApiAdvisorPreferencesKindResponse401TextJson = {
+  data: ErrorResponse
+  status: 401
+}
+
+export type putApiAdvisorPreferencesKindResponse403TextPlain = {
+  data: ErrorResponse
+  status: 403
+}
+
+export type putApiAdvisorPreferencesKindResponse403ApplicationJson = {
+  data: ErrorResponse
+  status: 403
+}
+
+export type putApiAdvisorPreferencesKindResponse403TextJson = {
+  data: ErrorResponse
+  status: 403
+}
+
+export type putApiAdvisorPreferencesKindResponse404TextPlain = {
+  data: ErrorResponse
+  status: 404
+}
+
+export type putApiAdvisorPreferencesKindResponse404ApplicationJson = {
+  data: ErrorResponse
+  status: 404
+}
+
+export type putApiAdvisorPreferencesKindResponse404TextJson = {
+  data: ErrorResponse
+  status: 404
+}
+
+export type putApiAdvisorPreferencesKindResponse409TextPlain = {
+  data: ErrorResponse
+  status: 409
+}
+
+export type putApiAdvisorPreferencesKindResponse409ApplicationJson = {
+  data: ErrorResponse
+  status: 409
+}
+
+export type putApiAdvisorPreferencesKindResponse409TextJson = {
+  data: ErrorResponse
+  status: 409
+}
+
+export type putApiAdvisorPreferencesKindResponse503TextPlain = {
+  data: ErrorResponse
+  status: 503
+}
+
+export type putApiAdvisorPreferencesKindResponse503ApplicationJson = {
+  data: ErrorResponse
+  status: 503
+}
+
+export type putApiAdvisorPreferencesKindResponse503TextJson = {
+  data: ErrorResponse
+  status: 503
+}
+
+export type putApiAdvisorPreferencesKindResponseSuccess = (putApiAdvisorPreferencesKindResponse200TextPlain | putApiAdvisorPreferencesKindResponse200ApplicationJson | putApiAdvisorPreferencesKindResponse200TextJson) & {
+  headers: Headers;
+};
+export type putApiAdvisorPreferencesKindResponseError = (putApiAdvisorPreferencesKindResponse401TextPlain | putApiAdvisorPreferencesKindResponse401ApplicationJson | putApiAdvisorPreferencesKindResponse401TextJson | putApiAdvisorPreferencesKindResponse403TextPlain | putApiAdvisorPreferencesKindResponse403ApplicationJson | putApiAdvisorPreferencesKindResponse403TextJson | putApiAdvisorPreferencesKindResponse404TextPlain | putApiAdvisorPreferencesKindResponse404ApplicationJson | putApiAdvisorPreferencesKindResponse404TextJson | putApiAdvisorPreferencesKindResponse409TextPlain | putApiAdvisorPreferencesKindResponse409ApplicationJson | putApiAdvisorPreferencesKindResponse409TextJson | putApiAdvisorPreferencesKindResponse503TextPlain | putApiAdvisorPreferencesKindResponse503ApplicationJson | putApiAdvisorPreferencesKindResponse503TextJson) & {
+  headers: Headers;
+};
+
+export type putApiAdvisorPreferencesKindResponse = (putApiAdvisorPreferencesKindResponseSuccess | putApiAdvisorPreferencesKindResponseError)
+
+export const getPutApiAdvisorPreferencesKindUrl = (kind: string,
+    params: PutApiAdvisorPreferencesKindParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `https://sky.coflnet.com/api/advisor/preferences/${kind}?${stringifiedParams}` : `https://sky.coflnet.com/api/advisor/preferences/${kind}`
+}
+
+/**
+ * @summary Update one kind or item for the player shown in the plan.
+ */
+export const putApiAdvisorPreferencesKind = async (kind: string,
+    advisorPreferenceUpdate: AdvisorPreferenceUpdate,
+    params: PutApiAdvisorPreferencesKindParams, options?: RequestInit): Promise<putApiAdvisorPreferencesKindResponse> => {
+
+  const res = await fetch(getPutApiAdvisorPreferencesKindUrl(kind,params),
+  {
+    ...options,
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json-patch+json', ...options?.headers },
+    body: JSON.stringify(advisorPreferenceUpdate)
+  }
+)
+
+  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: putApiAdvisorPreferencesKindResponse['data'] = parseGeneratedResponseBody(body)
+  return { data, status: res.status, headers: res.headers } as putApiAdvisorPreferencesKindResponse
+}
+
+
+
+
+
+export const getPutApiAdvisorPreferencesKindMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putApiAdvisorPreferencesKind>>, TError,{kind: string;data: AdvisorPreferenceUpdate;params: PutApiAdvisorPreferencesKindParams}, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof putApiAdvisorPreferencesKind>>, TError,{kind: string;data: AdvisorPreferenceUpdate;params: PutApiAdvisorPreferencesKindParams}, TContext> => {
+
+const mutationKey = ['putApiAdvisorPreferencesKind'];
+const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, fetch: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof putApiAdvisorPreferencesKind>>, {kind: string;data: AdvisorPreferenceUpdate;params: PutApiAdvisorPreferencesKindParams}> = (props) => {
+          const {kind,data,params} = props ?? {};
+
+          return  putApiAdvisorPreferencesKind(kind,data,params,fetchOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type PutApiAdvisorPreferencesKindMutationResult = NonNullable<Awaited<ReturnType<typeof putApiAdvisorPreferencesKind>>>
+    export type PutApiAdvisorPreferencesKindMutationBody = AdvisorPreferenceUpdate
+    export type PutApiAdvisorPreferencesKindMutationError = ErrorResponse
+
+    /**
+ * @summary Update one kind or item for the player shown in the plan.
+ */
+export const usePutApiAdvisorPreferencesKind = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof putApiAdvisorPreferencesKind>>, TError,{kind: string;data: AdvisorPreferenceUpdate;params: PutApiAdvisorPreferencesKindParams}, TContext>, fetch?: RequestInit}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof putApiAdvisorPreferencesKind>>,
+        TError,
+        {kind: string;data: AdvisorPreferenceUpdate;params: PutApiAdvisorPreferencesKindParams},
+        TContext
+      > => {
+      return useMutation(getPutApiAdvisorPreferencesKindMutationOptions(options), queryClient);
+    }
+
+export type deleteApiAdvisorPreferencesKindResponse200TextPlain = {
+  data: RecommendationPreferences
+  status: 200
+}
+
+export type deleteApiAdvisorPreferencesKindResponse200ApplicationJson = {
+  data: RecommendationPreferences
+  status: 200
+}
+
+export type deleteApiAdvisorPreferencesKindResponse200TextJson = {
+  data: RecommendationPreferences
+  status: 200
+}
+
+export type deleteApiAdvisorPreferencesKindResponse401TextPlain = {
+  data: ErrorResponse
+  status: 401
+}
+
+export type deleteApiAdvisorPreferencesKindResponse401ApplicationJson = {
+  data: ErrorResponse
+  status: 401
+}
+
+export type deleteApiAdvisorPreferencesKindResponse401TextJson = {
+  data: ErrorResponse
+  status: 401
+}
+
+export type deleteApiAdvisorPreferencesKindResponse403TextPlain = {
+  data: ErrorResponse
+  status: 403
+}
+
+export type deleteApiAdvisorPreferencesKindResponse403ApplicationJson = {
+  data: ErrorResponse
+  status: 403
+}
+
+export type deleteApiAdvisorPreferencesKindResponse403TextJson = {
+  data: ErrorResponse
+  status: 403
+}
+
+export type deleteApiAdvisorPreferencesKindResponse404TextPlain = {
+  data: ErrorResponse
+  status: 404
+}
+
+export type deleteApiAdvisorPreferencesKindResponse404ApplicationJson = {
+  data: ErrorResponse
+  status: 404
+}
+
+export type deleteApiAdvisorPreferencesKindResponse404TextJson = {
+  data: ErrorResponse
+  status: 404
+}
+
+export type deleteApiAdvisorPreferencesKindResponse409TextPlain = {
+  data: ErrorResponse
+  status: 409
+}
+
+export type deleteApiAdvisorPreferencesKindResponse409ApplicationJson = {
+  data: ErrorResponse
+  status: 409
+}
+
+export type deleteApiAdvisorPreferencesKindResponse409TextJson = {
+  data: ErrorResponse
+  status: 409
+}
+
+export type deleteApiAdvisorPreferencesKindResponse503TextPlain = {
+  data: ErrorResponse
+  status: 503
+}
+
+export type deleteApiAdvisorPreferencesKindResponse503ApplicationJson = {
+  data: ErrorResponse
+  status: 503
+}
+
+export type deleteApiAdvisorPreferencesKindResponse503TextJson = {
+  data: ErrorResponse
+  status: 503
+}
+
+export type deleteApiAdvisorPreferencesKindResponseSuccess = (deleteApiAdvisorPreferencesKindResponse200TextPlain | deleteApiAdvisorPreferencesKindResponse200ApplicationJson | deleteApiAdvisorPreferencesKindResponse200TextJson) & {
+  headers: Headers;
+};
+export type deleteApiAdvisorPreferencesKindResponseError = (deleteApiAdvisorPreferencesKindResponse401TextPlain | deleteApiAdvisorPreferencesKindResponse401ApplicationJson | deleteApiAdvisorPreferencesKindResponse401TextJson | deleteApiAdvisorPreferencesKindResponse403TextPlain | deleteApiAdvisorPreferencesKindResponse403ApplicationJson | deleteApiAdvisorPreferencesKindResponse403TextJson | deleteApiAdvisorPreferencesKindResponse404TextPlain | deleteApiAdvisorPreferencesKindResponse404ApplicationJson | deleteApiAdvisorPreferencesKindResponse404TextJson | deleteApiAdvisorPreferencesKindResponse409TextPlain | deleteApiAdvisorPreferencesKindResponse409ApplicationJson | deleteApiAdvisorPreferencesKindResponse409TextJson | deleteApiAdvisorPreferencesKindResponse503TextPlain | deleteApiAdvisorPreferencesKindResponse503ApplicationJson | deleteApiAdvisorPreferencesKindResponse503TextJson) & {
+  headers: Headers;
+};
+
+export type deleteApiAdvisorPreferencesKindResponse = (deleteApiAdvisorPreferencesKindResponseSuccess | deleteApiAdvisorPreferencesKindResponseError)
+
+export const getDeleteApiAdvisorPreferencesKindUrl = (kind: string,
+    params: DeleteApiAdvisorPreferencesKindParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `https://sky.coflnet.com/api/advisor/preferences/${kind}?${stringifiedParams}` : `https://sky.coflnet.com/api/advisor/preferences/${kind}`
+}
+
+/**
+ * @summary Restore defaults for one item or a kind and all its items.
+ */
+export const deleteApiAdvisorPreferencesKind = async (kind: string,
+    params: DeleteApiAdvisorPreferencesKindParams, options?: RequestInit): Promise<deleteApiAdvisorPreferencesKindResponse> => {
+
+  const res = await fetch(getDeleteApiAdvisorPreferencesKindUrl(kind,params),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+)
+
+  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: deleteApiAdvisorPreferencesKindResponse['data'] = parseGeneratedResponseBody(body)
+  return { data, status: res.status, headers: res.headers } as deleteApiAdvisorPreferencesKindResponse
+}
+
+
+
+
+
+export const getDeleteApiAdvisorPreferencesKindMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteApiAdvisorPreferencesKind>>, TError,{kind: string;params: DeleteApiAdvisorPreferencesKindParams}, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteApiAdvisorPreferencesKind>>, TError,{kind: string;params: DeleteApiAdvisorPreferencesKindParams}, TContext> => {
+
+const mutationKey = ['deleteApiAdvisorPreferencesKind'];
+const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, fetch: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteApiAdvisorPreferencesKind>>, {kind: string;params: DeleteApiAdvisorPreferencesKindParams}> = (props) => {
+          const {kind,params} = props ?? {};
+
+          return  deleteApiAdvisorPreferencesKind(kind,params,fetchOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteApiAdvisorPreferencesKindMutationResult = NonNullable<Awaited<ReturnType<typeof deleteApiAdvisorPreferencesKind>>>
+
+    export type DeleteApiAdvisorPreferencesKindMutationError = ErrorResponse
+
+    /**
+ * @summary Restore defaults for one item or a kind and all its items.
+ */
+export const useDeleteApiAdvisorPreferencesKind = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteApiAdvisorPreferencesKind>>, TError,{kind: string;params: DeleteApiAdvisorPreferencesKindParams}, TContext>, fetch?: RequestInit}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof deleteApiAdvisorPreferencesKind>>,
+        TError,
+        {kind: string;params: DeleteApiAdvisorPreferencesKindParams},
+        TContext
+      > => {
+      return useMutation(getDeleteApiAdvisorPreferencesKindMutationOptions(options), queryClient);
+    }
+
+export type deleteApiAdvisorPreferencesResponse200TextPlain = {
+  data: RecommendationPreferences
+  status: 200
+}
+
+export type deleteApiAdvisorPreferencesResponse200ApplicationJson = {
+  data: RecommendationPreferences
+  status: 200
+}
+
+export type deleteApiAdvisorPreferencesResponse200TextJson = {
+  data: RecommendationPreferences
+  status: 200
+}
+
+export type deleteApiAdvisorPreferencesResponse401TextPlain = {
+  data: ErrorResponse
+  status: 401
+}
+
+export type deleteApiAdvisorPreferencesResponse401ApplicationJson = {
+  data: ErrorResponse
+  status: 401
+}
+
+export type deleteApiAdvisorPreferencesResponse401TextJson = {
+  data: ErrorResponse
+  status: 401
+}
+
+export type deleteApiAdvisorPreferencesResponse403TextPlain = {
+  data: ErrorResponse
+  status: 403
+}
+
+export type deleteApiAdvisorPreferencesResponse403ApplicationJson = {
+  data: ErrorResponse
+  status: 403
+}
+
+export type deleteApiAdvisorPreferencesResponse403TextJson = {
+  data: ErrorResponse
+  status: 403
+}
+
+export type deleteApiAdvisorPreferencesResponse404TextPlain = {
+  data: ErrorResponse
+  status: 404
+}
+
+export type deleteApiAdvisorPreferencesResponse404ApplicationJson = {
+  data: ErrorResponse
+  status: 404
+}
+
+export type deleteApiAdvisorPreferencesResponse404TextJson = {
+  data: ErrorResponse
+  status: 404
+}
+
+export type deleteApiAdvisorPreferencesResponse409TextPlain = {
+  data: ErrorResponse
+  status: 409
+}
+
+export type deleteApiAdvisorPreferencesResponse409ApplicationJson = {
+  data: ErrorResponse
+  status: 409
+}
+
+export type deleteApiAdvisorPreferencesResponse409TextJson = {
+  data: ErrorResponse
+  status: 409
+}
+
+export type deleteApiAdvisorPreferencesResponse503TextPlain = {
+  data: ErrorResponse
+  status: 503
+}
+
+export type deleteApiAdvisorPreferencesResponse503ApplicationJson = {
+  data: ErrorResponse
+  status: 503
+}
+
+export type deleteApiAdvisorPreferencesResponse503TextJson = {
+  data: ErrorResponse
+  status: 503
+}
+
+export type deleteApiAdvisorPreferencesResponseSuccess = (deleteApiAdvisorPreferencesResponse200TextPlain | deleteApiAdvisorPreferencesResponse200ApplicationJson | deleteApiAdvisorPreferencesResponse200TextJson) & {
+  headers: Headers;
+};
+export type deleteApiAdvisorPreferencesResponseError = (deleteApiAdvisorPreferencesResponse401TextPlain | deleteApiAdvisorPreferencesResponse401ApplicationJson | deleteApiAdvisorPreferencesResponse401TextJson | deleteApiAdvisorPreferencesResponse403TextPlain | deleteApiAdvisorPreferencesResponse403ApplicationJson | deleteApiAdvisorPreferencesResponse403TextJson | deleteApiAdvisorPreferencesResponse404TextPlain | deleteApiAdvisorPreferencesResponse404ApplicationJson | deleteApiAdvisorPreferencesResponse404TextJson | deleteApiAdvisorPreferencesResponse409TextPlain | deleteApiAdvisorPreferencesResponse409ApplicationJson | deleteApiAdvisorPreferencesResponse409TextJson | deleteApiAdvisorPreferencesResponse503TextPlain | deleteApiAdvisorPreferencesResponse503ApplicationJson | deleteApiAdvisorPreferencesResponse503TextJson) & {
+  headers: Headers;
+};
+
+export type deleteApiAdvisorPreferencesResponse = (deleteApiAdvisorPreferencesResponseSuccess | deleteApiAdvisorPreferencesResponseError)
+
+export const getDeleteApiAdvisorPreferencesUrl = (params: DeleteApiAdvisorPreferencesParams,) => {
+  const normalizedParams = new URLSearchParams();
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+
+    if (value !== undefined) {
+      normalizedParams.append(key, value === null ? 'null' : String(value))
+    }
+  });
+
+  const stringifiedParams = normalizedParams.toString();
+
+  return stringifiedParams.length > 0 ? `https://sky.coflnet.com/api/advisor/preferences?${stringifiedParams}` : `https://sky.coflnet.com/api/advisor/preferences`
+}
+
+/**
+ * @summary Restore all advisor defaults.
+ */
+export const deleteApiAdvisorPreferences = async (params: DeleteApiAdvisorPreferencesParams, options?: RequestInit): Promise<deleteApiAdvisorPreferencesResponse> => {
+
+  const res = await fetch(getDeleteApiAdvisorPreferencesUrl(params),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+)
+
+  const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
+  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
+
+  const data: deleteApiAdvisorPreferencesResponse['data'] = parseGeneratedResponseBody(body)
+  return { data, status: res.status, headers: res.headers } as deleteApiAdvisorPreferencesResponse
+}
+
+
+
+
+
+export const getDeleteApiAdvisorPreferencesMutationOptions = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteApiAdvisorPreferences>>, TError,{params: DeleteApiAdvisorPreferencesParams}, TContext>, fetch?: RequestInit}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteApiAdvisorPreferences>>, TError,{params: DeleteApiAdvisorPreferencesParams}, TContext> => {
+
+const mutationKey = ['deleteApiAdvisorPreferences'];
+const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, fetch: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteApiAdvisorPreferences>>, {params: DeleteApiAdvisorPreferencesParams}> = (props) => {
+          const {params} = props ?? {};
+
+          return  deleteApiAdvisorPreferences(params,fetchOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteApiAdvisorPreferencesMutationResult = NonNullable<Awaited<ReturnType<typeof deleteApiAdvisorPreferences>>>
+
+    export type DeleteApiAdvisorPreferencesMutationError = ErrorResponse
+
+    /**
+ * @summary Restore all advisor defaults.
+ */
+export const useDeleteApiAdvisorPreferences = <TError = ErrorResponse,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteApiAdvisorPreferences>>, TError,{params: DeleteApiAdvisorPreferencesParams}, TContext>, fetch?: RequestInit}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof deleteApiAdvisorPreferences>>,
+        TError,
+        {params: DeleteApiAdvisorPreferencesParams},
+        TContext
+      > => {
+      return useMutation(getDeleteApiAdvisorPreferencesMutationOptions(options), queryClient);
+    }
 
 export type getApiAuctionAuctionUuidResponse200TextPlain = {
   data: ColorSaveAuction

@@ -205,6 +205,345 @@ export interface AdvancedAnalysisResult {
 }
 
 /**
+ * Supply disabled and optionally a snooze duration or the next Derpy term.
+ */
+export interface AdvisorPreferenceUpdate {
+  disabled: boolean;
+  /** @nullable */
+  snoozeMinutes?: number | null;
+  /** @nullable */
+  until?: string | null;
+}
+
+export interface ValueEstimate {
+  /** @nullable */
+  oneOffProfit?: number | null;
+  /** @nullable */
+  coinsPerHour?: number | null;
+  /** @nullable */
+  rateBasis?: string | null;
+  /** @nullable */
+  activeMinutes?: number | null;
+  /** @nullable */
+  activeMinutesMin?: number | null;
+  /** @nullable */
+  activeMinutesMax?: number | null;
+  /** @nullable */
+  runsAloneMinutes?: number | null;
+  /** @nullable */
+  upfrontCost?: number | null;
+  /** @nullable */
+  resaleValue?: number | null;
+  /** @nullable */
+  paybackHours?: number | null;
+  /** @nullable */
+  paybackHoursFull?: number | null;
+  /** @nullable */
+  paybackDays?: number | null;
+  /** @nullable */
+  confidence?: string | null;
+  /** @nullable */
+  basis?: string | null;
+}
+
+export interface StepPurchase {
+  /** @nullable */
+  tag?: string | null;
+  /** @nullable */
+  name?: string | null;
+  /** @nullable */
+  amount?: number | null;
+  /** @nullable */
+  onOrder?: number | null;
+  /** @nullable */
+  orderFilledBaseline?: number | null;
+  /** @nullable */
+  orderCountedAt?: string | null;
+  /** @nullable */
+  market?: string | null;
+}
+
+export interface StepTravel {
+  /** @nullable */
+  island?: string | null;
+  /** @nullable */
+  zones?: string[] | null;
+  zoneOnly: boolean;
+}
+
+export interface GuideStep {
+  /** @nullable */
+  text?: string | null;
+  /** @nullable */
+  onClick?: string | null;
+  /** @nullable */
+  status?: string | null;
+  /** @nullable */
+  done?: number | null;
+  /** @nullable */
+  total?: number | null;
+  purchase?: StepPurchase;
+  travel?: StepTravel;
+}
+
+export interface GuidePosition {
+  x: number;
+  y: number;
+  z: number;
+}
+
+export interface TaskRequirement {
+  /** @nullable */
+  kind?: string | null;
+  /** @nullable */
+  key?: string | null;
+  target: number;
+  /** @nullable */
+  label?: string | null;
+  hard: boolean;
+  /** @nullable */
+  met?: boolean | null;
+  /** @nullable */
+  current?: number | null;
+  /** @nullable */
+  currentText?: string | null;
+  /** @nullable */
+  targetAmount?: number | null;
+  /** @nullable */
+  deficit?: number | null;
+  /** @nullable */
+  deficitUnit?: string | null;
+}
+
+export interface ItemSource {
+  /** @nullable */
+  text?: string | null;
+  /** @nullable */
+  click?: string | null;
+}
+
+export interface RequiredItem {
+  /** @nullable */
+  itemTag?: string | null;
+  /** @nullable */
+  name?: string | null;
+  /** @nullable */
+  reason?: string | null;
+  estimatedPrice: number;
+  /** @nullable */
+  owned?: boolean | null;
+  /** @nullable */
+  category?: string | null;
+  source?: ItemSource;
+  placeable: boolean;
+}
+
+export interface MaterialNeed {
+  /** @nullable */
+  itemId?: string | null;
+  count: number;
+  /** @nullable */
+  type?: string | null;
+  /** @nullable */
+  name?: string | null;
+  cost: number;
+  unitCost: number;
+}
+
+export interface ForgePick {
+  /** @nullable */
+  itemId?: string | null;
+  /** @nullable */
+  itemName?: string | null;
+  durationSeconds: number;
+  profitPerHour: number;
+  requiredHotMLevel: number;
+  /** @nullable */
+  profitPerCraft?: number | null;
+  volumePerDay: number;
+  craftCost: number;
+  sellPrice: number;
+  medianPrice: number;
+  /** @nullable */
+  sellsOn?: string | null;
+  /** @nullable */
+  ingredients?: MaterialNeed[] | null;
+}
+
+export interface KatPick {
+  /** @nullable */
+  itemTag?: string | null;
+  /** @nullable */
+  rarity?: string | null;
+  /** @nullable */
+  originAuction?: string | null;
+  purchaseCost: number;
+  materialCost: number;
+  upgradeCost: number;
+  profit: number;
+  hours: number;
+  /** @nullable */
+  materials?: MaterialNeed[] | null;
+}
+
+export interface SlotPlan {
+  /** @nullable */
+  forge?: ForgePick[] | null;
+  kat?: KatPick;
+}
+
+export interface RecommendationAction {
+  /** @nullable */
+  id?: string | null;
+  /** @nullable */
+  label?: string | null;
+  /** @nullable */
+  hover?: string | null;
+}
+
+export interface Recommendation {
+  /** @nullable */
+  kind?: string | null;
+  /** @nullable */
+  id?: string | null;
+  /** @nullable */
+  type?: string | null;
+  /** @nullable */
+  title?: string | null;
+  /** @nullable */
+  summary?: string | null;
+  /** @nullable */
+  onClick?: string | null;
+  /** @nullable */
+  taskName?: string | null;
+  value?: ValueEstimate;
+  /** @nullable */
+  steps?: GuideStep[] | null;
+  /** @nullable */
+  startAsGoal?: string | null;
+  /** @nullable */
+  liveStatus?: string | null;
+  /** @nullable */
+  positions?: GuidePosition[] | null;
+  /** @nullable */
+  requirements?: TaskRequirement[] | null;
+  /** @nullable */
+  requiredItems?: RequiredItem[] | null;
+  /** @nullable */
+  attachTo?: string | null;
+  /** @nullable */
+  dueAt?: string | null;
+  /** @nullable */
+  refreshAt?: string | null;
+  /** @nullable */
+  expiresAt?: string | null;
+  /** @nullable */
+  dataState?: string | null;
+  /** @nullable */
+  dataSeenAt?: string | null;
+  /** @nullable */
+  affordable?: boolean | null;
+  plan?: SlotPlan;
+  /** @nullable */
+  actions?: RecommendationAction[] | null;
+}
+
+export interface SuppressedRecommendation {
+  /** @nullable */
+  kind?: string | null;
+  /** @nullable */
+  itemId?: string | null;
+  /** @nullable */
+  title?: string | null;
+  /** @nullable */
+  reason?: string | null;
+  /** @nullable */
+  snoozedUntil?: string | null;
+}
+
+export interface RecommendationProviderStatus {
+  /** @nullable */
+  provider?: string | null;
+  /** @nullable */
+  kinds?: string[] | null;
+  /** @nullable */
+  state?: string | null;
+  /** @nullable */
+  error?: string | null;
+  durationMs: number;
+}
+
+export interface RecommendationPlan {
+  /** @nullable */
+  checklist?: Recommendation[] | null;
+  activeTask?: Recommendation;
+  /** @nullable */
+  activeTaskAlternatives?: Recommendation[] | null;
+  /** @nullable */
+  companions?: Recommendation[] | null;
+  /** @nullable */
+  investments?: Recommendation[] | null;
+  /** @nullable */
+  scans?: Recommendation[] | null;
+  /** @nullable */
+  suppressed?: SuppressedRecommendation[] | null;
+  /** @nullable */
+  nextEventAt?: string | null;
+  /** @nullable */
+  providerStatus?: RecommendationProviderStatus[] | null;
+  generatedAt: string;
+}
+
+export interface RecommendationKindInfo {
+  /** @nullable */
+  kind?: string | null;
+  /** @nullable */
+  displayName?: string | null;
+  /** @nullable */
+  group?: string | null;
+  defaultEnabled: boolean;
+  /** @nullable */
+  defaultActiveMinutesMin?: number | null;
+  /** @nullable */
+  defaultActiveMinutesMax?: number | null;
+  /** @nullable */
+  openEndedActiveMinutes?: number | null;
+  needsTaskList: boolean;
+}
+
+export interface RecommendationPreference {
+  /** @nullable */
+  kind?: string | null;
+  /** @nullable */
+  itemId?: string | null;
+  disabled: boolean;
+  /** @nullable */
+  snoozedUntil?: string | null;
+  updatedAt: string;
+  /** @nullable */
+  reason?: string | null;
+}
+
+export interface RecommendationPreferences {
+  /** @nullable */
+  entries?: RecommendationPreference[] | null;
+}
+
+/**
+ * The current verified account's advisor, including settings for kinds hidden by default.
+ */
+export interface AdvisorView {
+  /** @nullable */
+  playerId?: string | null;
+  /** @nullable */
+  playerName?: string | null;
+  plan?: RecommendationPlan;
+  /** @nullable */
+  kinds?: RecommendationKindInfo[] | null;
+  preferences?: RecommendationPreferences;
+}
+
+/**
  * Represents an AI chat request.
  */
 export interface AiChatRequest {
@@ -2937,6 +3276,11 @@ export interface InventoryData {
      * @nullable
      */
   heldSlot: number | null;
+  /**
+     * The profile tab line captured with a Bazaar orders menu, when available.
+     * @nullable
+     */
+  profileTab?: string | null;
 }
 
 /**
@@ -2976,6 +3320,11 @@ export interface InventoryDataWithSettings {
   version: number;
   /** Restores goal HUD and command guidance after a backend reconnect. */
   forceGoalRefresh: boolean;
+  /**
+     * The profile tab line captured with a Bazaar orders menu, when available.
+     * @nullable
+     */
+  profileTab?: string | null;
 }
 
 export type ItemCategory = typeof ItemCategory[keyof typeof ItemCategory];
@@ -6169,6 +6518,28 @@ export interface ValidatedDiscount {
   duration?: string | null;
   durationInMonths: number;
 }
+
+export type PutApiAdvisorPreferencesKindParams = {
+playerId: string;
+/**
+ * @maxLength 128
+ * @pattern ^[a-z0-9_]+:[^\r\n]+$
+ */
+itemId?: string;
+};
+
+export type DeleteApiAdvisorPreferencesKindParams = {
+playerId: string;
+/**
+ * @maxLength 128
+ * @pattern ^[a-z0-9_]+:[^\r\n]+$
+ */
+itemId?: string;
+};
+
+export type DeleteApiAdvisorPreferencesParams = {
+playerId: string;
+};
 
 /**
  * Item filters of the export, without the time range.

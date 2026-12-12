@@ -16,7 +16,7 @@ import AgreementDocumentList from '../Legal/AgreementDocumentList'
 import { isTermsReminderPostponed, postponeTermsReminder } from '../../utils/TermsReminderUtils'
 import { usePremiumVariant } from '../Premium/PremiumVariantContext'
 import { formatEventName } from '../../utils/PremiumTracking'
-import { isTokenUnexpired } from '../../utils/LoginTokenUtils'
+import { isTokenUnexpired, userFromToken } from '../../utils/LoginTokenUtils'
 
 const USER_CHANGED_RELOAD_KEY = 'userChangedReload'
 // a closing dialog gives the focus back to the control that opened it; without preventScroll the browser scrolls
@@ -54,6 +54,7 @@ function GoogleSignIn(props: Props) {
     const [termsStatus, setTermsStatus] = useState<TermsStatus>()
     const [termsLoading, setTermsLoading] = useState(false)
     const [pendingLoginToken, setPendingLoginToken] = useState<string>()
+    const rememberedLogin = useRef<string | null>(null)
     const completedLogin = useRef(false)
     const legalLocale = typeof navigator !== 'undefined' && navigator.language.toLowerCase().startsWith('de') ? 'de' : 'en'
     const { trackEvent } = useMatomo()
@@ -79,7 +80,7 @@ function GoogleSignIn(props: Props) {
 
     useEffect(() => {
         forceUpdate()
-        setIsLoggedIn(sessionStorage.getItem('googleId') !== null)
+        setIsLoggedIn(isValidTokenAvailable(localStorage.getItem('googleId')) === true)
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [props.rerenderFlip])
 
@@ -100,10 +101,29 @@ function GoogleSignIn(props: Props) {
         props.onLoginFail?.()
     }
 
+    // A terms prompt or a pending socket reply can outlive a logout or account change in another tab.
+    function superseded(loginToken: string): boolean {
+        const current = localStorage.getItem('googleId')
+        if (rememberedLogin.current !== loginToken || current === loginToken) return false
+        setShowTermsModal(false)
+        setPendingLoginToken(undefined)
+        const account = userFromToken(loginToken)
+        if (current && account && userFromToken(current) === account && isValidTokenAvailable(current)) {
+            void requestTermsAcceptance(current, false)
+        } else {
+            setWasAlreadyLoggedInThisSession(false)
+            setIsLoggedIn(false)
+            props.onLoginFail?.()
+        }
+        return true
+    }
+
     async function finishLogin(loginToken: string): Promise<void> {
+        if (superseded(loginToken)) return
         setTermsLoading(true)
         try {
             const token = await api.loginWithToken(loginToken)
+            if (superseded(loginToken)) return
             localStorage.setItem('googleId', token)
             sessionStorage.setItem('googleId', token)
             sessionStorage.removeItem(USER_CHANGED_RELOAD_KEY)
@@ -112,6 +132,7 @@ function GoogleSignIn(props: Props) {
             props.onAuthenticated?.(token)
             completeLogin()
         } catch (error) {
+            if (superseded(loginToken)) return
             const slug = error && typeof error === 'object' && 'slug' in error ? error.slug : undefined
             if (slug === USER_CHANGED_SLUG && sessionStorage.getItem(USER_CHANGED_RELOAD_KEY) === null) {
                 // The socket is bound to the previously logged in account and components hold that account's state.
@@ -140,14 +161,17 @@ function GoogleSignIn(props: Props) {
     }
 
     async function requestTermsAcceptance(loginToken: string, forceRefresh: boolean) {
+        rememberedLogin.current = forceRefresh ? null : loginToken
         setPendingLoginToken(loginToken)
         setTermsLoading(true)
         try {
             const status = await api.getTermsStatus(legalLocale, loginToken, forceRefresh)
+            if (superseded(loginToken)) return
             setTermsStatus(status)
             if (status.required && !(status.canContinueWithoutAccepting && isTermsReminderPostponed(status.agreementHash, loginToken))) setShowTermsModal(true)
             else await finishLogin(loginToken)
         } catch {
+            if (superseded(loginToken)) return
             toast.error(
                 legalLocale === 'de'
                     ? 'Die aktuellen Vertragsbedingungen konnten nicht geprüft werden. Bitte versuchen Sie es erneut.'
@@ -160,10 +184,11 @@ function GoogleSignIn(props: Props) {
     }
 
     async function acceptTerms() {
-        if (!termsStatus || !pendingLoginToken) return
+        if (!termsStatus || !pendingLoginToken || superseded(pendingLoginToken)) return
         setTermsLoading(true)
         try {
             const status = await api.acceptTerms(termsStatus.version, termsStatus.agreementHash, `web-login-${legalLocale}`, legalLocale, pendingLoginToken)
+            if (superseded(pendingLoginToken)) return
             setTermsStatus(status)
             if (status.required) {
                 toast.error(legalLocale === 'de' ? 'Der Vertrag hat sich geändert. Bitte erneut prüfen.' : 'The agreement changed. Please review it again.')
@@ -171,6 +196,7 @@ function GoogleSignIn(props: Props) {
             }
             await finishLogin(pendingLoginToken)
         } catch {
+            if (superseded(pendingLoginToken)) return
             toast.error(legalLocale === 'de' ? 'Die Annahme konnte nicht gespeichert werden.' : 'The acceptance could not be saved.')
             if (termsStatus.canContinueWithoutAccepting) {
                 postponeTermsReminder(termsStatus.agreementHash, pendingLoginToken)
@@ -194,7 +220,7 @@ function GoogleSignIn(props: Props) {
     }
 
     function continueUnderPreviousTerms() {
-        if (!termsStatus || !pendingLoginToken) return
+        if (!termsStatus || !pendingLoginToken || superseded(pendingLoginToken)) return
         postponeTermsReminder(termsStatus.agreementHash, pendingLoginToken)
         void finishLogin(pendingLoginToken)
     }
